@@ -1,0 +1,134 @@
+body,html{
+    font-family:Arial,sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color:#eafff6;
+}
+/*'shamrock': {
+    '50': '#eafff6',
+    '100': '#ccffe7',
+    '200': '#9efcd4',
+    '300': '#5ff6bf',
+    '400': '#18dc9b',
+    '500': '#00ce8f',
+    '600': '#00a876',
+    '700': '#008661',
+    '800': '#006a4f',
+    '900': '#005742',
+    '950': '#003127',
+},
+*/
+head{
+    background-color: #eafff6;
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+header{
+    background-color: #ccffe7;
+}
+main-container{
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.shadow{
+    box-shadow: 10 10px 10px rgb(0, 0, 0) ;
+    flex-direction: row;
+    margin: 20px;
+    padding: 10px;
+}
+
+header{
+    background-color: #9efcd4;
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.shadow{
+    box-shadow: 10 10px 10px rgb(0, 0, 0) ;
+    flex-direction: row;
+    margin: 30px;
+    padding: 10px;
+}
+button{
+     height: 30px;
+     width: 100px;
+     display: flex;
+     flex-direction: row;
+
+}
+.container-logo{
+    height: 50px;
+    width: 50px;
+}
+.container-logo img{
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    border-radius: 30px;
+}
+.main-container{
+    background-color:  #5ff6bf;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.main-container h1{
+    margin-top: 40px;
+}
+.main-container p{
+    margin-top: 40px;
+}
+.main-container span{
+    margin-top: 40px;
+}
+.search{
+    margin-top: 40px;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    flex-direction: column;
+    height: 500px;
+}
+.search input{
+    height: 30px;
+    width: 500px;
+    border-radius: 15px;
+}
+.search button{
+    height: 30px;
+    width: 100px;
+    border-radius: 15px;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+}
+#personajes{
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+#personajes img {
+    width: 200px;
+    height: 200px;
+ }
+
+ .dark-mode {
+    background-color: #008661;
+    color: rgb(255, 255, 255);
+
+ }
+ .dark-mode header{
+    background-color: #006a4f;
+ }
+
+ .dark-mode .main-container{
+    background-color: #005742;
+ }

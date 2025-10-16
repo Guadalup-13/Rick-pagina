@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=he, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="shadow">
+        <div class="container-logo">
+            <img src="assets/logo2.jpg"  alt="logo">
+        </div>
+
+        <input class="shadow" type="text" placeholder="Buscar personaje">
+ <button> Buscar </button>
+ 
+<div>
+    <button id="btn-dark-mode"> Dark mode </button>
+</div>
+
+    </header>
+  <section class="main-container">
+    <p> Active Theory Team</p>
+    <h1>Rick and
+        Morty </h1>
+        <span> television y Film/ Nominee</span>
+  </section>
+
+<div>
+    <section id="personajes"> 
+    
+    </section>
+    <div> 
+        <button id="btn-load-more">  
+            carga mas personajes
+        </button>
+    </div>
+    </div>
+</body>
+
+<script>
+    let info_pages=null
+    async function obtener_personajes(){ /*async lo tenemos que esperar y siempre tiene que estar con await*/
+        const url= "https://rickandmortyapi.com/api/character"
+        const response=await fetch(url)
+        .then(res=> res.json())/*manda a llamar con fetch y si la peticion fue exitosa la combierte en formato json*/
+        .catch(err=>console.log(err));/*si no lo cumple marca error*/
+        const personajes=response.results;
+        info_pages=response?.info
+        console.log('variable response', info_pages)
+        const contenedor=document.getElementById('personajes')
+        personajes.forEach(element => {
+            const contenedor_personaje=document.createElement('div');
+            const img=document.createElement('img');
+        img.src=element.image
+        contenedor_personaje.appendChild(img)
+        contenedor.appendChild(contenedor_personaje)
+        });
+
+    }
+    function loadMore() {
+        console.log('load more');
+    }
+    const btn=document.getElementById('btn-load-more');
+    btn.addEventListener('click', obtener_personajes);
+
+     obtener_personajes();/*await el código espera a que la operación asíncrona devuelva un resultado o un error*/
+     const darkModeButton=document.getElementById('btn-dark-mode');
+     function toggleDarkMode(){
+     document.body.classList.toggle('dark-mode');
+     
+     if (document.body.classList.contains('dark-mode')) {
+     darkModeButton.textContent = 'Light mode';
+     } else {
+     darkModeButton.textContent = 'Dark mode';
+    }
+     }
+darkModeButton.addEventListener('click', toggleDarkMode)
+
+</script> 
+</html>
